@@ -1,0 +1,54 @@
+// Bmobile Software Prebuilt Apps
+
+// Daily You — local media gallery (GPLv3)
+// https://f-droid.org/en/packages/com.demizo.daily_you/
+// Must be arm64-v8a (F-Droid versionCode …002). x86_64 (…003) will not install on device.
+// Current: 2.26.0 / 20260002 (arm64). Compressed JNI requires testkey resign.
+android_app_import {
+    name: "DailyYou",
+    apk: "dailyyou/com.demizo.daily_you_latest.apk",
+    certificate: "testkey",
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    privileged: false,
+}
+
+android_app_import {
+    name: "ESpeak",
+    apk: "espeak/com.reecedunn.espeak_22.apk",
+    certificate: "testkey",
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    privileged: false,
+}
+
+android_app_import {
+    name: "NativeAlpha",
+    apk: "nativeAlpha/NativeAlpha-extendedGithub-universal-release-v1.5.2.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    privileged: false,
+}
+
+android_app_import {
+    name: "RecordYou",
+    apk: "recorder/recordyou.apk",
+    presigned: true,
+    preprocessed: true,
+    overrides: [
+        "Recorder",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    privileged: false,
+}
