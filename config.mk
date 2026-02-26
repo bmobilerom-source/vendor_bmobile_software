@@ -7,4 +7,4 @@ PRODUCT_PACKAGES += \
     DailyYou \
     ESpeak \
     NativeAlpha \
-    Recorder
+    RecordYou
