@@ -3,7 +3,7 @@
 // Daily You — local media gallery (GPLv3)
 // https://f-droid.org/en/packages/com.demizo.daily_you/
 // Must be arm64-v8a (F-Droid versionCode …002). x86_64 (…003) will not install on device.
-// Current: 2.26.0 / 20260002 (arm64). Compressed JNI requires testkey resign.
+// Current: 3.4.0 / 30040002 (arm64). Compressed JNI requires testkey resign.
 android_app_import {
     name: "DailyYou",
     apk: "dailyyou/com.demizo.daily_you_latest.apk",
@@ -31,6 +31,31 @@ android_app_import {
     apk: "nativeAlpha/NativeAlpha-extendedGithub-universal-release-v1.5.2.apk",
     presigned: true,
     preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+    privileged: false,
+}
+
+// Acutis Firewall — local VPN DNS filter / parental blocklists (FOSS, F-Droid 1.0.5).
+// https://f-droid.org/packages/com.acutis.firewall/
+// No launcher icon (Trebuchet filtered_components). Open from App Sec → Firewall.
+prebuilt_etc {
+    name: "default-permissions-com.acutis.firewall.xml",
+    src: "acutis/default-permissions-com.acutis.firewall.xml",
+    sub_dir: "default-permissions",
+    product_specific: true,
+}
+
+android_app_import {
+    name: "AcutisFirewall",
+    apk: "acutis/com.acutis.firewall_10005.apk",
+    presigned: true,
+    preprocessed: true,
+    required: [
+        "default-permissions-com.acutis.firewall.xml",
+    ],
     dex_preopt: {
         enabled: false,
     },

@@ -7,4 +7,5 @@ PRODUCT_PACKAGES += \
     DailyYou \
     ESpeak \
     NativeAlpha \
-    RecordYou
+    RecordYou \
+    AcutisFirewall
